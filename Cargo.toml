@@ -22,7 +22,7 @@ rpassword = "7.5.4"
 p256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "ecdh", "std"] }
 sha2 = "0.10"
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde_json = "1.0.157"
 subtle = "2.6"
 zeroize = { version = "1.8", features = ["derive"] }
 

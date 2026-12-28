@@ -10,7 +10,22 @@ permissions:
   contents: read
 
 jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install pinned dependency auditor
+        run: cargo install cargo-audit --version 0.22.2 --locked
+      - name: Audit production and fuzz dependencies
+        run: |
+          audit_status=0
+          cargo audit || audit_status=1
+          cargo audit --file fuzz/Cargo.lock || audit_status=1
+          exit "$audit_status"
+
   portable:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -56,13 +71,9 @@ jobs:
           name: yubiquity-ubuntu24.04-amd64
           path: target/release-assets/
           retention-days: 14
-      - name: Audit production and fuzz dependencies
-        run: |
-          cargo install cargo-audit --version 0.22.2 --locked
-          cargo audit
-          cargo audit --file fuzz/Cargo.lock
 
   fuzz:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

@@ -268,6 +268,11 @@ separate release gates. Publish releases only after the full hosted workflow
 (including both security audits and fuzzing) succeeds for the exact release
 commit. A successful build or package test alone is not sufficient.
 
+Pushes, pull requests and manual runs execute the full workflow. The weekly
+Monday 03:19 UTC run executes only the dependency audit job, checking both
+lockfiles against current advisories without rebuilding or packaging YubiQuity
+or running its test and fuzz suites. Both lockfiles are audited even if one fails.
+
 ```bash
 cargo install cargo-audit --version 0.22.2 --locked
 cargo audit
