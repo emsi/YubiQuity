@@ -4,9 +4,10 @@ The binary package targets **Ubuntu 24.04, amd64/x86-64**, including KDE X11
 and Wayland. It contains the matching GUI and backend; apt installs the runtime
 dependencies. No Rust toolchain or browser download is needed to install it.
 
-**Version 0.2.2** simplifies setup and grants account access immediately, without
-adding you to a new group or requiring a logout or reboot. It includes the
-cryptographic dependency fix from 0.2.1. When upgrading, choose **Lock and quit**,
+**Version 0.2.3** adds a searchable Passkeys tab, request-bound vault unlock
+prompts, a notification restore fix and JSON dependency security fixes. Device
+setup retains the immediate account access introduced in 0.2.2, without adding
+you to a new group or requiring a logout or reboot. When upgrading, choose **Lock and quit**,
 install the new package, then reopen YubiQuity. Your existing vault and PIN
 remain usable; no migration or re-registration is required. If an earlier
 version asked you to refresh your desktop session, choose **Setup → Enable
@@ -14,12 +15,12 @@ access** in the updated application.
 
 ## First installation
 
-1. Download `yubiquity_0.2.2-1_amd64.deb` from
-   [the v0.2.2 release](https://github.com/emsi/YubiQuity/releases/tag/v0.2.2).
+1. Download `yubiquity_0.2.3-1_amd64.deb` from
+   [the v0.2.3 release](https://github.com/emsi/YubiQuity/releases/tag/v0.2.3).
    In the download directory, install it with:
 
    ```bash
-   sudo apt install ./yubiquity_0.2.2-1_amd64.deb
+   sudo apt install ./yubiquity_0.2.3-1_amd64.deb
    ```
 
    **Use APT to install the downloaded file.** It downloads required packages,
@@ -121,7 +122,7 @@ available; without a tray, closing locks and exits.
 
 | Message or symptom | Next step |
 | --- | --- |
-| `dpkg` reports missing dependencies and leaves YubiQuity unconfigured | In the download directory, run `sudo apt install ./yubiquity_0.2.2-1_amd64.deb`. APT downloads the dependencies and finishes configuration. |
+| `dpkg` reports missing dependencies and leaves YubiQuity unconfigured | In the download directory, run `sudo apt install ./yubiquity_0.2.3-1_amd64.deb`. APT downloads the dependencies and finishes configuration. |
 | An older version asks for a desktop refresh or reboot | Upgrade to 0.2.2 or later, then choose **Setup → Enable access** to grant access in the current session. |
 | Automatic repair requires the installed package | Install the current `.deb`. Source builds intentionally do not elevate scripts from the checkout. |
 | Administrator prompt does not appear | Your desktop needs a running polkit authentication agent. An administrator can alternatively run `sudo yubiquity-setup YOUR_USERNAME`. |
@@ -172,8 +173,8 @@ On Ubuntu 24.04 amd64, install the development dependencies in the
 
 ```bash
 ./scripts/package-deb.py
-/usr/bin/python3 tests/release_package.py target/release-assets/v0.2.3-rc.2/yubiquity_0.2.3~rc.2-1_amd64.deb
-sudo apt install ./target/release-assets/v0.2.3-rc.2/yubiquity_0.2.3~rc.2-1_amd64.deb
+/usr/bin/python3 tests/release_package.py target/release-assets/v0.2.3/yubiquity_0.2.3-1_amd64.deb
+sudo apt install ./target/release-assets/v0.2.3/yubiquity_0.2.3-1_amd64.deb
 ```
 
 The builder compiles both components and creates the `.deb`, checksums and build
@@ -181,9 +182,8 @@ manifest. Build from a clean committed checkout before publishing; the manifest
 records dirty builds. Installed documentation keeps the same `docs/` hierarchy
 so links between the guides work.
 
-This branch builds the `0.2.3-rc.2` test candidate. Its Debian version,
-`0.2.3~rc.2-1`, upgrades RC1 and `0.2.2-1` and will be superseded by `0.2.3-1`.
-The published download links above continue to identify the stable release.
+The stable Debian version `0.2.3-1` upgrades `0.2.2-1` and the `0.2.3~rc.*-1`
+test candidates. The package does not change the vault format.
 
 For development without installing, use `./scripts/desktop.sh run`. This is the
 same GUI and backend, not a separate application. Device permissions still need

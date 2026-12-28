@@ -10,12 +10,12 @@ YubiKey.
 The installer supports **Ubuntu 24.04, amd64/x86-64**, including KDE X11 and
 Wayland. It includes the desktop application, backend and device setup.
 
-1. Download **[yubiquity_0.2.2-1_amd64.deb](https://github.com/emsi/YubiQuity/releases/download/v0.2.2/yubiquity_0.2.2-1_amd64.deb)**
+1. Download **[yubiquity_0.2.3-1_amd64.deb](https://github.com/emsi/YubiQuity/releases/download/v0.2.3/yubiquity_0.2.3-1_amd64.deb)**
    from [GitHub Releases](https://github.com/emsi/YubiQuity/releases/latest).
 2. Open a terminal in the folder containing the downloaded file and run:
 
    ```bash
-   sudo apt install ./yubiquity_0.2.2-1_amd64.deb
+   sudo apt install ./yubiquity_0.2.3-1_amd64.deb
    ```
 
    **Use APT:** it downloads the required Qt and FIDO packages and completes
@@ -75,7 +75,12 @@ exits. Return to **Setup** for diagnostics or PIN changes.
 - [Test results and limitations](docs/test-report.md)
 - [Design plan](firefox-virtual-fido2-plan.md) and [implementation status](docs/implementation-status.md)
 
-**Version 0.2.2:** simpler setup and immediate account access through device ACLs.
+**Version 0.2.3:** a searchable Passkeys tab, request-bound vault unlock prompts,
+and a fix for unintended window restores from stale notifications. It also
+updates the JSON dependency to address three security advisories. Existing
+vaults, passkeys and PINs remain usable.
+
+Immediate account access through device ACLs has been available since 0.2.2.
 If an older version asks you to reboot, upgrade and choose **Setup → Enable
 access** instead. Your vault and PIN remain usable.
 
@@ -165,6 +170,11 @@ an interactive security-key request opens a request-bound unlock prompt, followe
 by the normal PIN and approval steps. Discovery queries stay silent. No secret
 is cached for reopening the vault; restart or changed vault metadata requires a
 new manual unlock.
+
+Some Firefox sign-in flows still need a retry after unlocking a locked vault.
+If an approval shows `make.me.blink` and the browser request fails, unlock the
+vault and repeat the sign-in request in the browser. This is a known limitation
+of silent credential checks while locked.
 
 The **Passkeys** tab lists stored sites, usernames and display names while the
 vault is unlocked. Search and sort the list, then select a row to see its full
